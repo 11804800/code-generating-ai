@@ -1,5 +1,6 @@
 import type React from "react";
 import useTodoStore from "./zust/UseStore";
+import { useEffect, useState } from "react";
 
 
 type todo = {
@@ -8,6 +9,12 @@ type todo = {
   id: number
 }
 const App: React.FC = () => {
+  const [state,setState]=useState("");
+
+  useEffect(()=>{
+    setState("i am rendering");
+    console.log(state)
+  })
 
   const { todoLists, addNewTask, updateTask, deleteTask } = useTodoStore()
 
