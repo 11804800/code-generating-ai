@@ -27,13 +27,12 @@ function CanvasComponent() {
 
   const [normalMap] = (useTexture(["/model/dog_normals.jpg"])).map((texture) => {
     texture.flipY = false;
-    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 16;
+    // texture.colorSpace = THREE.SRGBColorSpace;
     return texture;
   })
 
   const [branchMap, branchNormalMap] = (useTexture(["/branches_diffuse.jpeg", "/model/branches_normals.jpg"])).map((texture) => {
-    // texture.flipY = f
-    texture.colorSpace = THREE.SRGBColorSpace;
     return texture;
   })
 
@@ -95,6 +94,10 @@ function CanvasComponent() {
     matcap: mat2
   })
 
+  const dogEyeMaterial = new THREE.MeshMatcapMaterial({
+    matcap: mat1
+  })
+
   const branchMaterial = new THREE.MeshMatcapMaterial({
     normalMap: branchNormalMap,
     map: branchMap
@@ -135,7 +138,11 @@ function CanvasComponent() {
   dogMaterial.onBeforeCompile = onBeforeCompile
 
   model.scene.traverse((child) => {
-    if (child.name.includes("DOG")) {
+    if (child.name == "DOGSTUDIO_RIGDOGSTUDIO_Leye" || child.name == "DOGSTUDIO_RIGDOGSTUDIO_Reye") {
+      console.log(child.name)
+      child.material = dogEyeMaterial;
+    }
+    else if (child.name.includes("DOG") && child.name !== "DOGSTUDIO_RIGDOGSTUDIO_Leye" && child.name !== "DOGSTUDIO_RIGDOGSTUDIO_Reye") {
       child.material = dogMaterial;
     }
     else {
@@ -288,8 +295,7 @@ function CanvasComponent() {
   return (
     <>
       <primitive object={model.scene} position={[0.25, -0.55, 0]} rotation={[0, Math.PI / 3.9, 0]} />
-      <directionalLight intensity={10} color={0x00FF00} position={[0, 5, 5]} />
-      {/* <OrbitControls /> */}
+      <ambientLight intensity={10} color={0x00FF00} position={[0, 5, 5]} />
     </>
   )
 }
