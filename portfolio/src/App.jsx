@@ -1,12 +1,21 @@
 
+import ContactSectionComponent from './component/ContactSectionComponent'
+import HomeComponent from './component/HomeComponent'
+import ProfileSectionComponent from './component/ProfileSectionComponent'
+import SkillSectionComponent from './component/SkillSectionComponent'
 import ThreejsModelComponent from './component/ThreejsModelComponent'
 
 function App() {
   return (
-    <div className='w-full h-screen bg-black'>
-      <h1>Hello</h1>
-      <ThreejsModelComponent />
-    </div>
+    <>
+      <main className='relative'>
+        <ThreejsModelComponent />
+        <HomeComponent />
+        <ProfileSectionComponent />
+        <SkillSectionComponent />
+        <ContactSectionComponent />
+      </main>
+    </>
   )
 }
 

@@ -1,12 +1,17 @@
 import { OrbitControls, useAnimations, useGLTF, useTexture } from '@react-three/drei';
 import { Canvas, useThree } from '@react-three/fiber'
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import * as THREE from 'three'
 import { normalMap, texture } from 'three/tsl';
-
+import { useGSAP } from '@gsap/react';
+import ScrollTrigger from "gsap/ScrollTrigger";
+import gsap from 'gsap';
 
 
 function CanvasComponent() {
+
+  gsap.registerPlugin(useGSAP());
+  gsap.registerPlugin(ScrollTrigger);
 
   const model = useGLTF("/model/dog.drc.glb");
   useThree(({ camera, scene, gl }) => {
@@ -51,6 +56,25 @@ function CanvasComponent() {
     }
   });
 
+  const dogModel = useRef(model);
+
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#section1",
+        endTrigger: "#section3",
+        start: "top top",
+        end: "bottom bottom",
+        scrub: true
+      }
+    });
+    tl.to(dogModel.current.scene.position, {
+      z: "-=0.5",
+      y: "+=0.1"
+    })
+
+  }, []);
+
   return (
     <>
       <primitive object={model.scene} position={[0.25, -0.55, 0]} rotation={[0, Math.PI / 3.9, 0]} />
@@ -63,7 +87,17 @@ function ThreejsModelComponent() {
 
 
   return (
-    <Canvas>
+    <Canvas style={{
+      width: "100vw",
+      height: "100vh",
+      position: "fixed",
+      top: 0,
+      left: 0,
+      zIndex: 1,
+      backgroundImage: "url(/background-l.png)",
+      backgroundRepeat: "no-repeat",
+      backgroundSize: "cover"
+    }}>
       <CanvasComponent />
     </Canvas>
   )
