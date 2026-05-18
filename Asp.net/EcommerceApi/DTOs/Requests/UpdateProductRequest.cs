@@ -3,10 +3,8 @@ namespace EcommerceApi.DTOs.Requests;
 
 public class UpdateProductRequest
 {
-    [StringLength(100)]
     public string Name { get; set; }
 
-    [Range(1,1000000)]
     public decimal Price { get; set; }
 }
 
@@ -16,6 +14,6 @@ public class UpdateProductRequest
 // [EmailAddress]	valid email
 // [Phone]	valid phone
 // [Url]	valid URL
-// [MinLength]	minimum length
-// [MaxLength]	maximum length
+// [MinLength(8)]	minimum length
+// [MaxLength(8)]	maximum length
 // [RegularExpression] regex validation

@@ -2,14 +2,25 @@ using EcommerceApi.Data;
 using Microsoft.EntityFrameworkCore;
 using EcommerceApi.Interfaces;
 using EcommerceApi.Services;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 
-builder.Services.AddScoped<IProductService, ProductService>();
+
+
+
 
 // Add services to the container.
 builder.Services.AddControllers();
+
+builder.Services.AddFluentValidationAutoValidation();
+
+builder.Services.AddValidatorsFromAssemblyContaining<CreateProductValidator>();
+
+builder.Services.AddScoped<IProductService, ProductService>();
+
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
