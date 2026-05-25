@@ -1,6 +1,8 @@
-using EcommerceApi.DTOs;
+using EcommerceApi.DTOs.Requests;
+using EcommerceApi.DTOs.Responses;
 using EcommerceApi.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EcommerceApi.Controllers;
 
@@ -15,6 +17,7 @@ public class ProductsController : ControllerBase
         _productService = productService;
     }
 
+    [Authorize]
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -23,6 +26,7 @@ public class ProductsController : ControllerBase
         return Ok(products);
     }
 
+    [Authorize]
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {

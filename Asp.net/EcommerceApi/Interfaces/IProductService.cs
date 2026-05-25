@@ -1,11 +1,12 @@
-using EcommerceApi.DTOs;
+using EcommerceApi.DTOs.Requests;
+using EcommerceApi.DTOs.Responses;
 using EcommerceApi.Entities;
 
 namespace EcommerceApi.Interfaces;
 
 public interface IProductService
 {
-    Task<List<Product>> GetAllAsync();
+    Task<List<ProductResponse>> GetAllAsync();
 
     Task<Product?> GetByIdAsync(int id);
 

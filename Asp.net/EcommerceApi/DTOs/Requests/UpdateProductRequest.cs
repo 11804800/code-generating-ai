@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+
 namespace EcommerceApi.DTOs.Requests;
 
 public class UpdateProductRequest
