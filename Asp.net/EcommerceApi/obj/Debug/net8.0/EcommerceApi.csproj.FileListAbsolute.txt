@@ -144,3 +144,4 @@ F:\Project\Asp.net\EcommerceApi\bin\Debug\net8.0\FluentValidation.AspNetCore.dll
 F:\Project\Asp.net\EcommerceApi\bin\Debug\net8.0\FluentValidation.DependencyInjectionExtensions.dll
 F:\Project\Asp.net\EcommerceApi\bin\Debug\net8.0\BCrypt-Net-Next.dll
 F:\Project\Asp.net\EcommerceApi\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+F:\Project\Asp.net\EcommerceApi\bin\Debug\net8.0\dotnet-tools.json
